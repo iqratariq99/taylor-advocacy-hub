@@ -11,7 +11,7 @@ import {
   BadgeCheck,
   MapPin,
 } from "lucide-react";
-import headshot from "@/assets/samuel-taylor2.jpg";
+import headshot from "@/assets/samuel_taylor2.PNG";
 import logo from "@/assets/taylor-logo-gold.png";
 import courthouse from "@/assets/courthouse.jpg";
 
