@@ -12,7 +12,7 @@ import {
   MapPin,
 } from "lucide-react";
 import headshot from "@/assets/samuel-taylor.jpg.asset.json";
-import logo from "@/assets/taylor-logo.png.asset.json";
+import logo from "@/assets/taylor-logo-gold.png.asset.json";
 import courthouse from "@/assets/courthouse.jpg";
 
 const TEL = "tel:+12137007146";
@@ -72,7 +72,7 @@ function CallButton({ label = "Call Sam Directly", big = false }: { label?: stri
   return (
     <a
       href={TEL}
-      className={`group inline-flex items-center gap-4 rounded-lg bg-primary text-primary-foreground shadow-[var(--shadow-card)] transition-all hover:bg-primary-glow hover:-translate-y-0.5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary ${big ? "px-7 py-4" : "px-5 py-3"}`}
+      className={`group inline-flex items-center gap-4 rounded-full bg-primary text-primary-foreground shadow-[var(--shadow-card)] transition-all hover:bg-primary-glow hover:-translate-y-0.5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary ${big ? "px-8 py-4" : "px-6 py-3"}`}
     >
       <Phone className={big ? "h-6 w-6" : "h-5 w-5"} aria-hidden="true" />
       <span className="flex flex-col text-left leading-tight">
@@ -114,7 +114,7 @@ function Index() {
           </a>
           <a
             href={TEL}
-            className="inline-flex items-center gap-2 rounded-sm bg-primary px-4 py-2.5 text-sm font-semibold text-primary-foreground md:hidden"
+            className="inline-flex items-center gap-2 rounded-full bg-primary px-4 py-2.5 text-sm font-semibold text-primary-foreground md:hidden"
             aria-label={`Call Sam directly at ${PHONE}`}
           >
             <Phone className="h-4 w-4" aria-hidden="true" /> Call Sam
@@ -175,14 +175,20 @@ function Index() {
               </p>
             </div>
             <ul className="mt-14 grid gap-px overflow-hidden border border-border bg-border sm:grid-cols-2 lg:grid-cols-4">
-              {services.map(({ icon: Icon, title, text }) => (
-                <li key={title} className="group bg-card p-8 transition-all hover:bg-secondary">
-                  <Icon className="h-8 w-8 text-primary" strokeWidth={1.3} aria-hidden="true" />
-                  <h3 className="mt-6 font-serif text-2xl font-semibold leading-snug">{title}</h3>
-                  <p className="mt-2 text-muted-foreground">{text}</p>
-                  <span className="mt-6 block h-px w-8 bg-primary transition-all group-hover:w-16" aria-hidden="true" />
+                {services.map(({ icon: Icon, title, text }) => (
+                  <li key={title} className="group bg-card p-8 transition-all hover:bg-secondary">
+                    <Icon className="h-8 w-8 text-primary" strokeWidth={1.3} aria-hidden="true" />
+                    <h3 className="mt-6 font-serif text-2xl font-semibold leading-snug">{title}</h3>
+                    <p className="mt-2 text-muted-foreground">{text}</p>
+                    <span className="mt-6 block h-px w-8 bg-primary transition-all group-hover:w-16" aria-hidden="true" />
+                  </li>
+                ))}
+                <li className="flex flex-col justify-between bg-card p-8 transition-all hover:bg-secondary">
+                  <p className="font-serif text-2xl italic text-espresso-2">Received a notice?</p>
+                  <a href={TEL} className="mt-6 font-serif text-2xl font-bold text-primary-glow hover:text-primary">
+                    {PHONE}
+                  </a>
                 </li>
-              ))}
             </ul>
           </div>
         </section>
@@ -221,7 +227,7 @@ function Index() {
             <p className="mt-4 font-semibold">The $150 consultation is paid on the call.</p>
             <a
               href={TEL}
-              className="mt-10 inline-flex items-center gap-3 rounded-sm bg-espresso px-8 py-4 font-serif text-2xl font-bold text-primary-glow transition-all hover:-translate-y-0.5 hover:bg-espresso-2"
+              className="mt-10 inline-flex items-center gap-3 rounded-full bg-espresso px-8 py-4 font-serif text-2xl font-bold text-primary-glow transition-all hover:-translate-y-0.5 hover:bg-espresso-2"
             >
               <Phone className="h-5 w-5" aria-hidden="true" /> Call {PHONE}
             </a>
@@ -278,7 +284,7 @@ function Index() {
           </a>
           <address className="mt-10 flex items-center justify-center gap-2 not-italic text-on-dark-muted">
             <MapPin className="h-4 w-4 text-primary" aria-hidden="true" />
-            300074 Levande Pl, Temecula, CA 92591
+            30074 Levande Pl, Temecula, CA 92591
           </address>
           <p className="mt-6 text-xs uppercase tracking-[0.28em] text-on-dark-muted">Attorney Advertising</p>
         </section>
