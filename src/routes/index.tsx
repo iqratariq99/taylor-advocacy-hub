@@ -164,9 +164,11 @@ function Index() {
         {/* Services */}
         <section className="py-20 sm:py-28" aria-labelledby="services">
           <div className="mx-auto max-w-7xl px-4 sm:px-8">
-            <div className="max-w-3xl">
-              <Eyebrow>Practice Areas</Eyebrow>
-              <h2 id="services" className="font-serif text-4xl font-semibold leading-tight sm:text-5xl">
+            <div className="mx-auto max-w-3xl text-center">
+              <p className="mb-4 text-xs font-semibold uppercase tracking-[0.28em] text-primary">
+                What Sam Handles
+              </p>
+              <h2 id="services" className="font-sans text-4xl font-bold tracking-tight sm:text-5xl">
                 How We Help Medical and Dental Practices
               </h2>
               <p className="mt-5 text-lg text-muted-foreground">
@@ -174,40 +176,44 @@ function Index() {
                 Medi-Cal matters, including:
               </p>
             </div>
-            <ul className="mt-14 grid gap-px overflow-hidden border border-border bg-border sm:grid-cols-2 lg:grid-cols-4">
-                {services.map(({ icon: Icon, title, text }) => (
-                  <li key={title} className="group bg-card p-8 transition-all hover:bg-secondary">
-                    <Icon className="h-8 w-8 text-primary" strokeWidth={1.3} aria-hidden="true" />
-                    <h3 className="mt-6 font-serif text-2xl font-semibold leading-snug">{title}</h3>
-                    <p className="mt-2 text-muted-foreground">{text}</p>
-                    <span className="mt-6 block h-px w-8 bg-primary transition-all group-hover:w-16" aria-hidden="true" />
-                  </li>
-                ))}
-                <li className="flex flex-col justify-between bg-card p-8 transition-all hover:bg-secondary">
-                  <p className="font-serif text-2xl italic text-espresso-2">Received a notice?</p>
-                  <a href={TEL} className="mt-6 font-serif text-2xl font-bold text-primary-glow hover:text-primary">
-                    {PHONE}
-                  </a>
+            <ul className="mt-14 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+              {services.map(({ icon: Icon, title, text }) => (
+                <li
+                  key={title}
+                  className="flex flex-col items-center bg-secondary px-6 py-10 text-center transition-colors hover:bg-cream"
+                >
+                  <span className="flex h-16 w-16 items-center justify-center rounded-full border border-espresso-2/40 text-espresso-2">
+                    <Icon className="h-7 w-7" strokeWidth={1.3} aria-hidden="true" />
+                  </span>
+                  <h3 className="mt-6 font-sans text-2xl font-bold tracking-tight">{title}</h3>
+                  <p className="mt-2 text-muted-foreground">{text}</p>
                 </li>
+              ))}
+              <li className="flex flex-col items-center bg-secondary px-6 py-10 text-center transition-colors hover:bg-cream">
+                <span className="flex h-16 w-16 items-center justify-center rounded-full border border-espresso-2/40 text-espresso-2">
+                  <Phone className="h-7 w-7" strokeWidth={1.3} aria-hidden="true" />
+                </span>
+                <p className="mt-6 font-serif text-2xl italic">Received a notice?</p>
+                <a href={TEL} className="mt-2 font-sans text-xl font-bold text-primary transition-colors hover:text-espresso-2">
+                  {PHONE}
+                </a>
+              </li>
             </ul>
-          </div>
-        </section>
-
-        {/* Credentialing */}
-        <section className="px-4 pb-20 sm:px-8 sm:pb-28">
-          <div className="relative mx-auto max-w-7xl overflow-hidden border border-primary/50 bg-espresso-2 p-10 sm:p-16">
-            <ColumnMark className="pointer-events-none absolute -right-6 -bottom-6 h-64 w-56 text-primary/10" />
-            <div className="relative flex flex-col gap-8 lg:flex-row lg:items-center lg:justify-between">
-              <div className="max-w-2xl">
-                <Eyebrow dark>Featured Service</Eyebrow>
-                <h2 className="font-serif text-4xl font-semibold text-on-dark sm:text-5xl">
-                  Full-Service Credentialing <span className="text-primary-glow">— $5,000</span>
-                </h2>
-                <p className="mt-4 text-lg text-on-dark-muted">
+            <div className="mt-5 flex flex-col gap-6 bg-secondary px-8 py-10 sm:px-12 lg:flex-row lg:items-center lg:justify-between">
+              <div>
+                <h3 className="font-sans text-3xl font-bold tracking-tight sm:text-4xl">
+                  Full-Service Credentialing — $5,000
+                </h3>
+                <p className="mt-2 text-muted-foreground">
                   Applications, revalidations, and follow-up handled from start to finish.
                 </p>
               </div>
-              <CallButton label="Call to Discuss" />
+              <a
+                href={TEL}
+                className="inline-flex shrink-0 items-center justify-center rounded-sm bg-espresso px-7 py-4 font-sans text-base font-bold text-on-dark transition-colors hover:bg-espresso-2"
+              >
+                Call to Discuss
+              </a>
             </div>
           </div>
         </section>
