@@ -72,7 +72,7 @@ function CallButton({ label = "Call Sam Directly", big = false }: { label?: stri
   return (
     <a
       href={TEL}
-      className={`group inline-flex items-center gap-4 rounded-sm bg-primary text-primary-foreground shadow-[var(--shadow-card)] transition-all hover:bg-primary-glow hover:-translate-y-0.5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary ${big ? "px-7 py-4" : "px-5 py-3"}`}
+      className={`group inline-flex items-center gap-4 rounded-lg bg-primary text-primary-foreground shadow-[var(--shadow-card)] transition-all hover:bg-primary-glow hover:-translate-y-0.5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary ${big ? "px-7 py-4" : "px-5 py-3"}`}
     >
       <Phone className={big ? "h-6 w-6" : "h-5 w-5"} aria-hidden="true" />
       <span className="flex flex-col text-left leading-tight">
@@ -183,12 +183,6 @@ function Index() {
                   <span className="mt-6 block h-px w-8 bg-primary transition-all group-hover:w-16" aria-hidden="true" />
                 </li>
               ))}
-              <li className="flex flex-col justify-between bg-espresso p-8">
-                <p className="font-serif text-2xl italic text-on-dark">Received a notice?</p>
-                <a href={TEL} className="mt-6 font-serif text-2xl font-bold text-primary-glow hover:text-primary">
-                  {PHONE}
-                </a>
-              </li>
             </ul>
           </div>
         </section>
