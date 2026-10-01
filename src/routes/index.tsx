@@ -281,20 +281,20 @@ function Index() {
         </section>
 
         {/* Final CTA */}
-        <section className="relative overflow-hidden bg-espresso py-24 text-center sm:py-32">
-          <ColumnMark className="mx-auto mb-8 h-16 w-14 text-primary" />
-          <h2 className="font-serif text-4xl font-semibold text-on-dark sm:text-6xl">Call Sam Directly</h2>
+        <section className="relative overflow-hidden bg-espresso py-14 text-center sm:py-20">
+          <ColumnMark className="mx-auto mb-5 h-12 w-11 text-primary" />
+          <h2 className="font-serif text-3xl font-semibold text-on-dark sm:text-5xl">Call Sam Directly</h2>
           <a
             href={TEL}
-            className="mt-6 inline-block font-serif text-5xl font-bold text-primary-glow transition-colors hover:text-primary sm:text-7xl"
+            className="mt-4 inline-block font-serif text-4xl font-bold text-primary-glow transition-colors hover:text-primary sm:text-6xl"
           >
             {PHONE}
           </a>
-          <address className="mt-10 flex items-center justify-center gap-2 not-italic text-on-dark-muted">
+          <address className="mt-7 flex items-center justify-center gap-2 not-italic text-on-dark-muted">
             <MapPin className="h-4 w-4 text-primary" aria-hidden="true" />
             30074 Levande Pl, Temecula, CA 92591
           </address>
-          <p className="mt-6 text-xs uppercase tracking-[0.28em] text-on-dark-muted">Attorney Advertising</p>
+          <p className="mt-4 text-xs uppercase tracking-[0.28em] text-on-dark-muted">Attorney Advertising</p>
         </section>
       </main>
 
