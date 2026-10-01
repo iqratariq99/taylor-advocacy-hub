@@ -138,7 +138,7 @@ function Index() {
             <div className="max-w-2xl">
               <Eyebrow dark>California Healthcare Law</Eyebrow>
               <h1 className="font-serif text-4xl font-semibold leading-[1.05] text-on-dark sm:text-6xl lg:text-7xl">
-                Medicare and Medi-Cal Audit Defense for Dentists and Doctors
+                Medicare, Medicaid & Medi-Cal Audit Defense for Dentists and Doctors
               </h1>
               <p className="mt-8 text-lg text-on-dark-muted sm:text-xl">
                 Got an audit, overpayment demand, payment suspension, or revocation letter?
