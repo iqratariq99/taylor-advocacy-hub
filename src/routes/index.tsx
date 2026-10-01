@@ -11,8 +11,8 @@ import {
   BadgeCheck,
   MapPin,
 } from "lucide-react";
-import headshot from "@/assets/samuel-taylor.jpg.asset.json";
-import logo from "@/assets/taylor-logo-gold.png.asset.json";
+import headshot from "@/assets/samuel-taylor.jpg";
+import logo from "@/assets/taylor-logo-gold.png";
 import courthouse from "@/assets/courthouse.jpg";
 
 const TEL = "tel:+12137007146";
@@ -189,15 +189,6 @@ function Index() {
                   <p className="mt-2 text-muted-foreground">{text}</p>
                 </li>
               ))}
-              <li className="flex flex-col items-center bg-secondary px-6 py-10 text-center transition-colors hover:bg-cream">
-                <span className="flex h-16 w-16 items-center justify-center rounded-full border border-espresso-2/40 text-espresso-2">
-                  <Phone className="h-7 w-7" strokeWidth={1.3} aria-hidden="true" />
-                </span>
-                <p className="mt-6 font-serif text-2xl italic">Received a notice?</p>
-                <a href={TEL} className="mt-2 font-sans text-xl font-bold text-primary transition-colors hover:text-espresso-2">
-                  {PHONE}
-                </a>
-              </li>
             </ul>
             <div className="mt-5 flex flex-col gap-6 bg-secondary px-8 py-10 sm:px-12 lg:flex-row lg:items-center lg:justify-between">
               <div>
@@ -220,25 +211,25 @@ function Index() {
 
         {/* Consultation */}
         <section className="border-y border-border bg-cream py-20 sm:py-28">
-          <div className="mx-auto max-w-3xl px-4 text-center sm:px-8">
-            <h2 className="font-serif text-4xl font-semibold sm:text-6xl">
-              $150 
-              <br />
-              30-Minute Consultation
-            </h2>
-            <p className="mt-4 font-serif text-2xl italic text-espresso-2">Often Available the Same Day</p>
-            <div className="mx-auto my-8 h-px w-16 bg-primary" aria-hidden="true" />
-            <p className="text-lg leading-relaxed text-muted-foreground">
-              Speak with Sam directly about your audit, overpayment demand, payment suspension, revocation, or
-              credentialing matter.
-            </p>
-            <p className="mt-4 font-semibold">The $150 consultation is paid on the call.</p>
-            <a
-              href={TEL}
-              className="mt-10 inline-flex items-center gap-3 rounded-full bg-espresso px-8 py-4 font-serif text-2xl font-bold text-primary-glow transition-all hover:-translate-y-0.5 hover:bg-espresso-2"
-            >
-              <Phone className="h-5 w-5" aria-hidden="true" /> Call {PHONE}
-            </a>
+          <div className="mx-auto grid max-w-6xl items-center gap-8 px-4 sm:px-8 md:grid-cols-[8rem_1fr] md:gap-12">
+            <div className="flex h-28 w-28 items-center justify-center rounded-full border-4 border-espresso-2/80 text-espresso-2 md:h-32 md:w-32">
+              <Clock className="h-9 w-9" strokeWidth={1.7} aria-hidden="true" />
+            </div>
+            <div>
+              <h2 className="font-sans text-4xl font-bold leading-tight tracking-tight sm:text-5xl">
+                $150&nbsp; | &nbsp;30-Minute Consultation
+              </h2>
+              <p className="mt-2 font-sans text-3xl font-bold leading-tight tracking-tight sm:text-4xl">
+                Often Available the Same Day
+              </p>
+              <p className="mt-5 text-lg leading-relaxed text-muted-foreground sm:text-xl">
+                Speak with Sam directly about your audit, overpayment demand, payment suspension, revocation, or credentialing
+                matter.
+              </p>
+              <p className="mt-1 text-lg text-muted-foreground sm:text-xl">
+                The $150 consultation is paid on the call.
+              </p>
+            </div>
           </div>
         </section>
 
@@ -248,7 +239,7 @@ function Index() {
             <div className="relative mx-auto w-full max-w-md">
               <div className="absolute -bottom-4 -left-4 h-full w-full border border-primary" aria-hidden="true" />
               <img
-                src={headshot.url}
+                src={headshot}
                 alt="Samuel J. Taylor, attorney"
                 width={1280}
                 height={1280}
@@ -302,7 +293,7 @@ function Index() {
         <div className="mx-auto max-w-7xl px-4 py-14 sm:px-8">
           <div className="flex flex-col items-start gap-8 md:flex-row md:items-center md:justify-between">
             <img
-              src={logo.url}
+              src={logo}
               alt="The Law Offices of Samuel J. Taylor — Advocacy You Can Trust"
               width={1920}
               height={640}
