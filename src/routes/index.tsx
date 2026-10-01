@@ -222,7 +222,9 @@ function Index() {
         <section className="border-y border-border bg-cream py-20 sm:py-28">
           <div className="mx-auto max-w-3xl px-4 text-center sm:px-8">
             <h2 className="font-serif text-4xl font-semibold sm:text-6xl">
-              $150 <span className="text-primary">|</span> 30-Minute Consultation
+              $150 
+              <br />
+              30-Minute Consultation
             </h2>
             <p className="mt-4 font-serif text-2xl italic text-espresso-2">Often Available the Same Day</p>
             <div className="mx-auto my-8 h-px w-16 bg-primary" aria-hidden="true" />
