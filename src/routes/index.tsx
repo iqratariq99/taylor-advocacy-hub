@@ -12,7 +12,7 @@ import {
   MapPin,
 } from "lucide-react";
 import headshot from "@/assets/samuel-taylor.jpg.asset.json";
-import logo from "@/assets/taylor-logo.png.asset.json";
+import logo from "@/assets/taylor-logo-gold.png.asset.json";
 import courthouse from "@/assets/courthouse.jpg";
 
 const TEL = "tel:+12137007146";
