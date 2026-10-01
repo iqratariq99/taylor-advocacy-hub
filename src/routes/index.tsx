@@ -184,7 +184,7 @@ function Index() {
                   </li>
                 ))}
                 <li className="flex flex-col justify-between bg-card p-8 transition-all hover:bg-secondary">
-                  <p className="font-serif text-2xl italic text-on-dark">Received a notice?</p>
+                  <p className="font-serif text-2xl italic text-espresso-2">Received a notice?</p>
                   <a href={TEL} className="mt-6 font-serif text-2xl font-bold text-primary-glow hover:text-primary">
                     {PHONE}
                   </a>
