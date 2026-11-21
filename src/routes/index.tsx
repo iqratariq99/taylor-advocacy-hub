@@ -11,7 +11,6 @@ import {
   BadgeCheck,
   MapPin,
 } from "lucide-react";
-import headshot from "@/assets/samuel_taylor2.PNG";
 import logo from "@/assets/taylor-logo-gold.png";
 import courthouse from "@/assets/courthouse.jpg";
 
@@ -235,18 +234,7 @@ function Index() {
 
         {/* About */}
         <section className="py-20 sm:py-28" aria-labelledby="about">
-          <div className="mx-auto grid max-w-7xl items-center gap-12 px-4 sm:px-8 lg:grid-cols-[5fr_7fr] lg:gap-20">
-            <div className="relative mx-auto w-full max-w-md">
-              <div className="absolute -bottom-4 -left-4 h-full w-full border border-primary" aria-hidden="true" />
-              <img
-                src={headshot}
-                alt="Samuel J. Taylor, attorney"
-                width={1280}
-                height={1280}
-                loading="lazy"
-                className="relative aspect-square w-full object-cover"
-              />
-            </div>
+          <div className="mx-auto max-w-4xl px-4 sm:px-8">
             <div>
               <Eyebrow>About Samuel J. Taylor</Eyebrow>
               <h2 id="about" className="font-serif text-4xl font-semibold leading-tight sm:text-5xl">
