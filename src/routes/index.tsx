@@ -9,16 +9,21 @@ import {
   FileX2,
   ShieldAlert,
   BadgeCheck,
-  MapPin,
+  MessageSquare,
+  Mail,
 } from "lucide-react";
 import logo from "@/assets/taylor-logo-gold.png";
 import courthouse from "@/assets/courthouse.jpg";
 
 const TEL = "tel:+12137007146";
+const SMS = "sms:+12137007146";
+const EMAIL_ADDRESS = "Samuel@SamuelTaylorLawOffices.com";
+const MAILTO = `mailto:${EMAIL_ADDRESS}?subject=${encodeURIComponent("Free Consultation Request")}`;
 const PHONE = "(213) 700-7146";
+const BAR_LINE = "California-licensed attorney, State Bar No. 363106";
 const TITLE = "Medicare & Medi-Cal Audit Defense | Samuel J. Taylor Law Offices";
 const DESC =
-  "Medicare and Medi-Cal audit defense and full-service credentialing for dentists and doctors. Call Samuel J. Taylor directly at (213) 700-7146.";
+  "Medicare and Medi-Cal audit defense and full-service credentialing for dentists and doctors. Free consultation. Call or text Samuel J. Taylor directly at (213) 700-7146.";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -82,6 +87,51 @@ function CallButton({ label = "Call Sam Directly", big = false }: { label?: stri
   );
 }
 
+function TextEmailButtons({ dark = true }: { dark?: boolean }) {
+  const cls = dark
+    ? "border-primary/70 text-primary-glow hover:bg-primary hover:text-primary-foreground"
+    : "border-espresso-2/60 text-espresso-2 hover:bg-espresso hover:text-on-dark";
+  return (
+    <div className="flex flex-wrap gap-3">
+      <a
+        href={SMS}
+        className={`inline-flex items-center gap-2 rounded-full border-2 px-6 py-3 text-sm font-semibold uppercase tracking-[0.14em] transition-colors ${cls}`}
+        aria-label={`Text Sam at ${PHONE}`}
+      >
+        <MessageSquare className="h-5 w-5" aria-hidden="true" /> Text Sam
+      </a>
+      <a
+        href={MAILTO}
+        className={`inline-flex items-center gap-2 rounded-full border-2 px-6 py-3 text-sm font-semibold uppercase tracking-[0.14em] transition-colors ${cls}`}
+        aria-label={`Email Sam at ${EMAIL_ADDRESS}`}
+      >
+        <Mail className="h-5 w-5" aria-hidden="true" /> Email Sam
+      </a>
+    </div>
+  );
+}
+
+function MobileContactBar() {
+  const item =
+    "flex flex-1 flex-col items-center justify-center gap-1 py-2.5 text-xs font-semibold uppercase tracking-[0.14em]";
+  return (
+    <nav
+      className="fixed inset-x-0 bottom-0 z-50 flex border-t border-primary/60 bg-espresso md:hidden"
+      aria-label="Contact Sam"
+    >
+      <a href={TEL} className={`${item} bg-primary text-primary-foreground`}>
+        <Phone className="h-5 w-5" aria-hidden="true" /> Call
+      </a>
+      <a href={SMS} className={`${item} text-primary-glow`}>
+        <MessageSquare className="h-5 w-5" aria-hidden="true" /> Text
+      </a>
+      <a href={MAILTO} className={`${item} text-primary-glow`}>
+        <Mail className="h-5 w-5" aria-hidden="true" /> Email
+      </a>
+    </nav>
+  );
+}
+
 const services = [
   { icon: FileSearch, title: "Medicare Audits", text: "RAC, TPE, and other audits" },
   { icon: ClipboardCheck, title: "Medi-Cal & Dental Plan Audits", text: "Including managed care audits" },
@@ -103,12 +153,12 @@ function Eyebrow({ children, dark = false }: { children: React.ReactNode; dark?:
 
 function Index() {
   return (
-    <div id="top" className="bg-background text-foreground">
+    <div id="top" className="bg-background pb-16 text-foreground md:pb-0">
       <header className="sticky top-0 z-50 border-b border-primary/60 bg-espresso">
         <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 py-3 sm:px-8">
           <Logo />
           <a href={TEL} className="hidden text-right transition-colors md:block group">
-            <span className="block text-[11px] uppercase tracking-[0.24em] text-on-dark-muted">Call Sam Directly</span>
+            <span className="block text-[11px] uppercase tracking-[0.24em] text-on-dark-muted">Free Consultation · Call Sam</span>
             <span className="font-serif text-2xl font-bold text-primary-glow group-hover:text-primary">{PHONE}</span>
           </a>
           <a
@@ -145,8 +195,14 @@ function Index() {
               <p className="mt-3 font-serif text-2xl font-semibold italic text-primary-glow sm:text-3xl">
                 Don't respond until you talk to us.
               </p>
-              <div className="mt-10">
-                <CallButton big />
+              <p className="mt-6 inline-block rounded-sm border border-primary/60 px-4 py-2 text-sm font-semibold uppercase tracking-[0.2em] text-primary-glow">
+                Free Consultation · Often Same Day
+              </p>
+              <div className="mt-8">
+                <CallButton label="Call Now for a Free Consultation" big />
+              </div>
+              <div className="mt-5">
+                <TextEmailButtons />
               </div>
               <div className="mt-10 flex max-w-md items-start gap-4 border-l-2 border-primary pl-5">
                 <Clock className="mt-1 h-6 w-6 shrink-0 text-primary" aria-hidden="true" />
@@ -202,7 +258,7 @@ function Index() {
                 href={TEL}
                 className="inline-flex shrink-0 items-center justify-center rounded-sm bg-espresso px-7 py-4 font-sans text-base font-bold text-on-dark transition-colors hover:bg-espresso-2"
               >
-                Call to Discuss
+                Call Now for a Free Consultation
               </a>
             </div>
           </div>
@@ -216,18 +272,19 @@ function Index() {
             </div>
             <div>
               <h2 className="font-sans text-4xl font-bold leading-tight tracking-tight sm:text-5xl">
-                $150&nbsp; | &nbsp;30-Minute Consultation
+                Free Consultation – Call Now
               </h2>
               <p className="mt-2 font-sans text-3xl font-bold leading-tight tracking-tight sm:text-4xl">
                 Often Available the Same Day
               </p>
               <p className="mt-5 text-lg leading-relaxed text-muted-foreground sm:text-xl">
                 Speak with Sam directly about your audit, overpayment demand, payment suspension, revocation, or credentialing
-                matter.
+                matter. Call, text, or email — there is no charge for the consultation.
               </p>
-              <p className="mt-1 text-lg text-muted-foreground sm:text-xl">
-                The $150 consultation is paid on the call.
-              </p>
+              <div className="mt-8 flex flex-col gap-4 sm:flex-row sm:flex-wrap sm:items-center">
+                <CallButton label="Call Now – Free Consultation" />
+                <TextEmailButtons dark={false} />
+              </div>
             </div>
           </div>
         </section>
@@ -241,6 +298,7 @@ function Index() {
                 Focused legal support for healthcare practices.
               </h2>
               <div className="mt-6 space-y-5 text-lg leading-relaxed text-muted-foreground">
+                <p className="font-semibold text-foreground">{BAR_LINE}.</p>
                 <p>
                   Samuel J. Taylor is an attorney who represents medical and dental practices in Medicare and Medi-Cal
                   audits, overpayment demands, payment suspensions, enrollment revocations, fraud investigations, and
@@ -262,18 +320,24 @@ function Index() {
         {/* Final CTA */}
         <section className="relative overflow-hidden bg-espresso py-14 text-center sm:py-20">
           <ColumnMark className="mx-auto mb-5 h-12 w-11 text-primary" />
-          <h2 className="font-serif text-3xl font-semibold text-on-dark sm:text-5xl">Call Sam Directly</h2>
+          <h2 className="font-serif text-3xl font-semibold text-on-dark sm:text-5xl">Free Consultation – Call Sam Directly</h2>
           <a
             href={TEL}
             className="mt-4 inline-block font-serif text-4xl font-bold text-primary-glow transition-colors hover:text-primary sm:text-6xl"
           >
             {PHONE}
           </a>
-          <address className="mt-7 flex items-center justify-center gap-2 not-italic text-on-dark-muted">
-            <MapPin className="h-4 w-4 text-primary" aria-hidden="true" />
-            30074 Levande Pl, Temecula, CA 92591
-          </address>
-          <p className="mt-4 text-xs uppercase tracking-[0.28em] text-on-dark-muted">Attorney Advertising</p>
+          <div className="mt-6 flex justify-center">
+            <TextEmailButtons />
+          </div>
+          <p className="mt-6">
+            <a href={MAILTO} className="text-on-dark-muted underline-offset-4 hover:text-primary-glow hover:underline">
+              {EMAIL_ADDRESS}
+            </a>
+          </p>
+          <p className="mt-4 text-xs uppercase tracking-[0.28em] text-on-dark-muted">
+            Attorney Advertising · {BAR_LINE}
+          </p>
         </section>
       </main>
 
@@ -288,12 +352,18 @@ function Index() {
               loading="lazy"
               className="h-auto w-72 sm:w-96"
             />
-            <a href={TEL} className="font-serif text-2xl font-bold text-primary-glow hover:text-primary">
-              {PHONE}
-            </a>
+            <div className="flex flex-col items-start gap-1 md:items-end">
+              <a href={TEL} className="font-serif text-2xl font-bold text-primary-glow hover:text-primary">
+                {PHONE}
+              </a>
+              <a href={MAILTO} className="text-on-dark-muted hover:text-primary-glow">
+                {EMAIL_ADDRESS}
+              </a>
+            </div>
           </div>
           <div className="mt-10 border-t border-on-dark/10 pt-8 text-sm text-on-dark-muted">
             <p className="font-semibold uppercase tracking-[0.2em] text-on-dark">Attorney Advertising</p>
+            <p className="mt-2">{BAR_LINE}.</p>
             <p className="mt-3 max-w-3xl leading-relaxed">
               This website is for informational purposes only and does not constitute legal advice. An
               attorney-client relationship is not formed by viewing this site or calling our office.
@@ -302,6 +372,8 @@ function Index() {
           </div>
         </div>
       </footer>
+
+      <MobileContactBar />
     </div>
   );
 }
