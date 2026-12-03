@@ -89,6 +89,22 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
       { rel: "stylesheet", href: "https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Source+Sans+3:wght@400;500;600&display=swap" },
     ],
+    scripts: [
+      { src: "https://www.googletagmanager.com/gtag/js?id=AW-18585183417", async: true },
+      {
+        children: `window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+gtag('config', 'AW-18585183417');
+document.addEventListener('click', function (e) {
+  var t = e.target;
+  var a = t && t.closest ? t.closest('a[href^="tel:"], a[href^="sms:"], a[href^="mailto:"]') : null;
+  if (a) {
+    gtag('event', 'conversion', { send_to: 'AW-18585183417/pmbuCP3QgsQdELnJjZ5F', value: 1.0, currency: 'USD' });
+  }
+});`,
+      },
+    ],
   }),
   shellComponent: RootShell,
   component: RootComponent,
