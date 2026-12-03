@@ -612,3 +612,4 @@ npm run dev
 ```
 
 <!-- Deploy trigger: Dec 3, 2026 -->
+<!-- Deploy trigger: Dec 3, 2026 (2) -->
