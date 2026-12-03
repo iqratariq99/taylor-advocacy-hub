@@ -610,3 +610,5 @@ cd <repository-name>
 npm i
 npm run dev
 ```
+
+<!-- Deploy trigger: Dec 3, 2026 -->
