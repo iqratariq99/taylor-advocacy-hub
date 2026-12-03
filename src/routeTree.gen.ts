@@ -9,8 +9,20 @@
 // Additionally, you should also exclude this file from your linter and/or formatter to prevent it from being checked or modified.
 
 import { Route as rootRouteImport } from './routes/__root'
+import { Route as MedicareAuditDefenseRouteImport } from './routes/medicare-audit-defense'
+import { Route as DentalAuditDefenseRouteImport } from './routes/dental-audit-defense'
 import { Route as IndexRouteImport } from './routes/index'
 
+const MedicareAuditDefenseRoute = MedicareAuditDefenseRouteImport.update({
+  id: '/medicare-audit-defense',
+  path: '/medicare-audit-defense',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const DentalAuditDefenseRoute = DentalAuditDefenseRouteImport.update({
+  id: '/dental-audit-defense',
+  path: '/dental-audit-defense',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
@@ -19,28 +31,50 @@ const IndexRoute = IndexRouteImport.update({
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/dental-audit-defense': typeof DentalAuditDefenseRoute
+  '/medicare-audit-defense': typeof MedicareAuditDefenseRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/dental-audit-defense': typeof DentalAuditDefenseRoute
+  '/medicare-audit-defense': typeof MedicareAuditDefenseRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/dental-audit-defense': typeof DentalAuditDefenseRoute
+  '/medicare-audit-defense': typeof MedicareAuditDefenseRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths: '/' | '/dental-audit-defense' | '/medicare-audit-defense'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to: '/' | '/dental-audit-defense' | '/medicare-audit-defense'
+  id: '__root__' | '/' | '/dental-audit-defense' | '/medicare-audit-defense'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  DentalAuditDefenseRoute: typeof DentalAuditDefenseRoute
+  MedicareAuditDefenseRoute: typeof MedicareAuditDefenseRoute
 }
 
 declare module '@tanstack/react-router' {
   interface FileRoutesByPath {
+    '/medicare-audit-defense': {
+      id: '/medicare-audit-defense'
+      path: '/medicare-audit-defense'
+      fullPath: '/medicare-audit-defense'
+      preLoaderRoute: typeof MedicareAuditDefenseRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/dental-audit-defense': {
+      id: '/dental-audit-defense'
+      path: '/dental-audit-defense'
+      fullPath: '/dental-audit-defense'
+      preLoaderRoute: typeof DentalAuditDefenseRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/': {
       id: '/'
       path: '/'
@@ -53,6 +87,8 @@ declare module '@tanstack/react-router' {
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  DentalAuditDefenseRoute: DentalAuditDefenseRoute,
+  MedicareAuditDefenseRoute: MedicareAuditDefenseRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
