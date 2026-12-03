@@ -230,6 +230,14 @@ function Index() {
                 We represent dental practices, medical groups, and behavioral health providers in Medicare and
                 Medi-Cal matters, including:
               </p>
+              <div className="mt-6 flex flex-wrap justify-center gap-4 text-base font-semibold">
+                <a href="/dental-audit-defense" className="text-espresso-2 underline underline-offset-4 hover:text-primary">
+                  Medi-Cal dental audits for dentists →
+                </a>
+                <a href="/medicare-audit-defense" className="text-espresso-2 underline underline-offset-4 hover:text-primary">
+                  Medicare audits for physicians →
+                </a>
+              </div>
             </div>
             <ul className="mt-14 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
               {services.map(({ icon: Icon, title, text }) => (
